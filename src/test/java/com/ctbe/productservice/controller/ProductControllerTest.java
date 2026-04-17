@@ -27,6 +27,15 @@ public class ProductControllerTest {
     @MockBean private ProductService productService;
     @Autowired private ObjectMapper objectMapper;
 
+    private ProductRequest createValidRequest() {
+        ProductRequest request = new ProductRequest();
+        request.setName("Test Product");
+        request.setPrice(10.0);
+        request.setStockQty(5);
+        request.setCategory("Test Category");
+        return request;
+    }
+
     @Test
     void testGetAllProducts() throws Exception {
         when(productService.getAllProducts()).thenReturn(List.of(new ProductResponse(1L, "Test", 10.0, 5, "Cat")));
@@ -49,7 +58,7 @@ public class ProductControllerTest {
     void testCreateProduct_Success() throws Exception {
         ProductResponse response = new ProductResponse(1L, "Monitor", 199.99, 10, "Electronics");
         when(productService.createProduct(any())).thenReturn(response);
-        mockMvc.perform(post("/api/v1/products").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(new ProductRequest())))
+        mockMvc.perform(post("/api/v1/products").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(createValidRequest())))
                 .andExpect(status().isCreated()).andExpect(header().exists("Location"));
     }
 
@@ -62,14 +71,14 @@ public class ProductControllerTest {
     @Test
     void testUpdateProduct_Success() throws Exception {
         when(productService.updateProduct(eq(1L), any())).thenReturn(new ProductResponse(1L, "Updated", 20.0, 5, "Cat"));
-        mockMvc.perform(put("/api/v1/products/1").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(new ProductRequest())))
+        mockMvc.perform(put("/api/v1/products/1").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(createValidRequest())))
                 .andExpect(status().isOk());
     }
 
     @Test
     void testUpdateProduct_NotFound() throws Exception {
         when(productService.updateProduct(eq(99L), any())).thenThrow(new ResourceNotFoundException(99L));
-        mockMvc.perform(put("/api/v1/products/99").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(new ProductRequest())))
+        mockMvc.perform(put("/api/v1/products/99").contentType(MediaType.APPLICATION_JSON).content(objectMapper.writeValueAsString(createValidRequest())))
                 .andExpect(status().isNotFound());
     }
 
