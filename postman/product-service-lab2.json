@@ -1,0 +1,32 @@
+{
+    "info": {
+        "name": "Product Service Lab 2",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Get All Products",
+            "request": {
+                "method": "GET",
+                "url": "http://localhost:8080/api/v1/products"
+            }
+        },
+        {
+            "name": "Create Product",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\"name\": \"Laptop\", \"price\": 999.99, \"stockQty\": 10, \"category\": \"Electronics\"}"
+                },
+                "url": "http://localhost:8080/api/v1/products"
+            }
+        }
+    ]
+}
