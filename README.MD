@@ -1,6 +1,6 @@
 # Product Catalogue API (Lab 2)
 
-![Build Status](https://github.com/YOUR_GITHUB_USERNAME/productservice/actions/workflows/ci.yml/badge.svg)
+![Build Status](https://github.com/abeldevs1/product-service-lab-2-/actions/workflows/ci.yml/badge.svg)
 
 ## Overview
 A RESTful API for managing a product catalogue using Spring Boot 3, Spring Data JPA, and H2. This lab demonstrates layered architecture, DTO patterns, and RFC 7807 Problem Details.
