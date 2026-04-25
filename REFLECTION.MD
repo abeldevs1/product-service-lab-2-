@@ -11,3 +11,10 @@ According to HTTP/1.1 semantics (RFC 7231), a 201 Created response should includ
 
 **4. In your MockMvc tests you used @Transactional on the test class. What would happen to the database state between tests if you removed this annotation?**
 If `@Transactional` is removed, the database state would persist between test executions, leading to "test pollution." For example, if Test A creates a product, Test B might fail because it expects an empty database. `@Transactional` ensures that every test runs in an isolated transaction that automatically rolls back when the test finishes.
+### 5. RFC 9457 (Problem Details for HTTP APIs)
+RFC 9457 defines a standard format for error responses (Problem Details). Following this is superior to generic "something went wrong" messages because it provides machine-readable, standardized fields (like type, title, status, and detail). This allows client-side developers to build more robust error-handling logic and provides better debugging information to the user.
+
+### 6. Integration Tests (MockMvc) vs. Unit Tests (Mockito)
+* Unit Tests (Mockito): Focus on a single class (e.g., the Service) in isolation by mocking its dependencies. These are extremely fast and verify specific business logic.
+* Integration Tests (MockMvc): Test the "slice" of the application including the Controller, routing, serialization, and security.
+I prefer Unit Tests for complex algorithmic logic and Integration Tests to ensure that the different layers of the Spring Boot application are communicating correctly and that the API contract is being honored.
